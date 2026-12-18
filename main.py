@@ -14,7 +14,9 @@ def main() -> None:
     assert len(ALERT) <= 140
     assert len(ALERT.split("(", 1)[0].split()) == 3
     print(ALERT)
-    for directory in ("/output", "output"):
+    for directory in (os.environ.get("MAKEFUN_OUTPUT_DIR"), "/output", "out"):
+        if not directory:
+            continue
         try:
             os.makedirs(directory, exist_ok=True)
             with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as handle:
